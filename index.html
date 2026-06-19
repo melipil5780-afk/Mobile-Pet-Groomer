@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GroomRoute — Built for Mobile Groomers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f6f5f2;
+  --white:#ffffff;
+  --ink:#0f0f0f;
+  --ink2:#3d3d3d;
+  --ink3:#878787;
+  --border:#e8e6e1;
+  --border2:#d4d1ca;
+  --green:#16a34a;
+  --green-d:#14532d;
+  --green-l:#22c55e;
+  --green-bg:#f0fdf4;
+  --green-border:#bbf7d0;
+  --rust:#dc2626;
+  --rust-bg:#fef2f2;
+  --amber:#d97706;
+  --amber-bg:#fffbeb;
+  --card:#ffffff;
+  --tag-bg:#f0f0ee;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:54px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  background:rgba(246,245,242,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-icon{width:26px;height:26px;background:var(--green);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+.logo-name{font-size:.95rem;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-link{font-size:.82rem;font-weight:500;color:var(--ink2);text-decoration:none;padding:6px 10px}
+.nav-link:hover{color:var(--ink)}
+.nav-btn{background:var(--ink);color:#fff;border:none;border-radius:8px;
+  padding:9px 18px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:.15s;text-decoration:none;display:inline-block;letter-spacing:-.01em}
+.nav-btn:hover{background:#2a2a2a}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:80px 40px 60px;
+  gap:60px;
+  max-width:1200px;margin:0 auto;
+  position:relative;
+}
+.hero-left{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green-bg);border:1px solid var(--green-border);
+  border-radius:6px;padding:5px 10px;
+  font-size:.7rem;font-weight:600;letter-spacing:.04em;
+  color:var(--green-d);margin-bottom:24px;
+  animation:fu .5s ease both;
+}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{
+  font-size:clamp(2.6rem,4.5vw,3.8rem);font-weight:900;
+  color:var(--ink);line-height:1.06;letter-spacing:-.03em;
+  margin-bottom:18px;animation:fu .5s .07s ease both;
+}
+h1 span{color:var(--green)}
+.hero-sub{
+  font-size:1.05rem;font-weight:400;color:var(--ink2);
+  line-height:1.7;max-width:440px;margin-bottom:16px;
+  animation:fu .5s .14s ease both;
+}
+.honest-box{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:12px 16px;font-size:.8rem;color:var(--ink3);line-height:1.6;
+  margin-bottom:32px;display:flex;align-items:flex-start;gap:9px;
+  max-width:440px;animation:fu .5s .2s ease both;
+}
+.honest-box strong{color:var(--ink2)}
+
+/* hero form */
+.hero-form{animation:fu .5s .27s ease both;max-width:440px}
+.input-row{display:flex;gap:8px}
+.input-row input{
+  flex:1;padding:12px 14px;
+  border:1.5px solid var(--border2);border-radius:9px;
+  font-family:'Inter',sans-serif;font-size:.9rem;color:var(--ink);
+  background:var(--white);outline:none;transition:.15s;
+}
+.input-row input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.1)}
+.input-row input::placeholder{color:var(--ink3)}
+.input-row button{
+  padding:12px 20px;background:var(--ink);color:#fff;border:none;border-radius:9px;
+  font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:.15s;white-space:nowrap;letter-spacing:-.01em;
+}
+.input-row button:hover{background:#2a2a2a}
+.form-fine{margin-top:9px;font-size:.72rem;color:var(--ink3)}
+.form-ok{display:none;margin-top:12px;background:var(--green-bg);border:1px solid var(--green-border);
+  border-radius:9px;padding:12px 14px;font-size:.83rem;color:var(--green-d);font-weight:500}
+.form-ok.show{display:block}
+
+/* hero right — stat cards */
+.hero-right{display:flex;flex-direction:column;gap:12px}
+.hstat{background:var(--white);border:1px solid var(--border);border-radius:12px;
+  padding:20px 22px;display:flex;align-items:flex-start;gap:14px}
+.hstat-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:17px;flex-shrink:0}
+.hstat-icon.red{background:var(--rust-bg)}
+.hstat-icon.amber{background:var(--amber-bg)}
+.hstat-icon.green{background:var(--green-bg)}
+.hstat-n{font-size:1.5rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.hstat-l{font-size:.77rem;color:var(--ink3);margin-top:3px;line-height:1.4}
+.hstat-q{font-size:.74rem;color:var(--ink2);font-style:italic;margin-top:8px;
+  padding-top:8px;border-top:1px solid var(--border);line-height:1.5}
+
+/* ══ DEMO SECTION ══ */
+.demo-section{
+  background:var(--ink);
+  padding:80px 0 0;
+  position:relative;overflow:hidden;
+}
+.demo-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 30% 60%,rgba(22,163,74,.06),transparent 65%);
+  pointer-events:none;
+}
+.demo-hd{
+  text-align:center;padding:0 40px 52px;
+  position:relative;z-index:1;
+}
+.demo-tag{
+  display:inline-block;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:6px;
+  padding:4px 12px;font-size:.68rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px;
+}
+.demo-hd h2{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:#fff;
+  letter-spacing:-.025em;line-height:1.1;margin-bottom:10px;
+}
+.demo-hd h2 span{color:var(--green-l)}
+.demo-hd p{font-size:.92rem;color:rgba(255,255,255,.45);max-width:420px;
+  margin:0 auto;line-height:1.7}
+
+/* APP WINDOW */
+.app-window{
+  background:#1a1a1a;
+  border-radius:16px 16px 0 0;
+  border:1px solid rgba(255,255,255,.08);
+  border-bottom:none;
+  max-width:1100px;margin:0 auto;
+  overflow:hidden;
+  position:relative;z-index:1;
+  box-shadow:0 -20px 80px rgba(0,0,0,.4);
+}
+/* browser chrome */
+.app-chrome{
+  height:42px;background:#252525;
+  display:flex;align-items:center;padding:0 16px;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0;
+}
+.chrome-dots{display:flex;gap:5px}
+.chrome-dot{width:10px;height:10px;border-radius:50%}
+.chrome-bar{
+  flex:1;max-width:340px;background:rgba(255,255,255,.06);
+  border-radius:5px;height:22px;margin:0 auto;
+  display:flex;align-items:center;padding:0 10px;
+  font-size:.68rem;color:rgba(255,255,255,.25);font-family:'DM Mono',monospace;
+}
+
+/* step indicator inside app */
+.app-steps{
+  background:#fff;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;height:48px;gap:0;
+}
+.astep{display:flex;align-items:center;gap:8px;padding:0 14px;height:100%;
+  font-size:.78rem;font-weight:500;color:var(--ink3);position:relative;cursor:pointer;
+  transition:.15s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.astep:hover{color:var(--ink2)}
+.astep.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
+.astep-num{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:700;
+  color:var(--ink3);transition:.15s;flex-shrink:0}
+.astep.on .astep-num{background:var(--green);border-color:var(--green);color:#fff}
+.astep.done .astep-num{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.astep.done{color:var(--ink2)}
+.step-sep{width:20px;height:1px;background:var(--border2);flex-shrink:0}
+
+/* app panels */
+.app-body{background:var(--bg);min-height:520px;position:relative;overflow:hidden}
+.panel{position:absolute;inset:0;opacity:0;transform:translateX(20px);
+  transition:opacity .28s ease,transform .28s ease;pointer-events:none;overflow-y:auto}
+.panel.active{opacity:1;transform:none;pointer-events:all}
+.panel.exit{opacity:0;transform:translateX(-20px)}
+
+/* ── PANEL LAYOUTS ── */
+.p-two{display:grid;grid-template-columns:280px 1fr;min-height:520px}
+.p-sidebar{background:var(--white);border-right:1px solid var(--border);padding:20px;overflow-y:auto}
+.p-main{padding:24px;overflow-y:auto}
+.p-full{padding:24px}
+.p-three{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:520px}
+.p-third{padding:24px;border-right:1px solid var(--border)}
+.p-third:last-child{border-right:none}
+
+.p-label{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:10px}
+
+/* service cards */
+.svc-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;
+  padding:14px;margin-bottom:8px;cursor:pointer;transition:.15s;
+  display:flex;align-items:center;gap:12px;}
+.svc-card:hover{border-color:var(--green);background:var(--green-bg)}
+.svc-card.on{border-color:var(--green);background:var(--green-bg);
+  box-shadow:0 0 0 3px rgba(22,163,74,.08)}
+.svc-ico{width:40px;height:40px;border-radius:9px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.svc-card.on .svc-ico{background:rgba(22,163,74,.08)}
+.svc-name{font-size:.9rem;font-weight:600;color:var(--ink)}
+.svc-desc{font-size:.75rem;color:var(--ink3);margin-top:2px}
+.svc-price{margin-left:auto;font-family:'DM Mono',monospace;font-size:.88rem;
+  font-weight:500;color:var(--green);flex-shrink:0}
+
+/* size pills */
+.size-pills{display:flex;gap:7px;margin-bottom:20px}
+.spill{padding:7px 14px;border:1.5px solid var(--border2);border-radius:7px;
+  background:var(--white);font-size:.8rem;font-weight:500;cursor:pointer;
+  transition:.15s;color:var(--ink2)}
+.spill:hover{border-color:var(--green)}
+.spill.on{border-color:var(--green);background:var(--green-bg);color:var(--green-d)}
+
+/* ── MAP PANEL ── */
+.map-container{
+  background:linear-gradient(160deg,#0f1f14 0%,#0a1410 100%);
+  border-radius:12px;overflow:hidden;margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.06);
+  position:relative;
+}
+.map-toolbar{
+  padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.map-toolbar-title{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.6);
+  display:flex;align-items:center;gap:7px}
+.map-toolbar-badge{font-size:.64rem;font-family:'DM Mono',monospace;
+  padding:2px 8px;border-radius:100px;font-weight:500}
+.map-toolbar-badge.good{background:rgba(34,197,94,.15);color:#4ade80}
+.map-toolbar-badge.ok{background:rgba(217,119,6,.15);color:#fbbf24}
+.map-area{height:240px;position:relative;overflow:hidden}
+.mg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(34,197,94,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,197,94,.06) 1px,transparent 1px);
+  background-size:28px 28px}
+.mr{position:absolute;background:rgba(255,255,255,.05)}
+.mr-h{height:2px;left:0;right:0}
+.mr-v{width:2px;top:0;bottom:0}
+.map-main-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* slot list */
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tslot{
+  background:var(--white);border:1.5px solid var(--border);border-radius:10px;
+  padding:12px 14px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;
+}
+.tslot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:transparent;transition:.15s;border-radius:2px 0 0 2px}
+.tslot.rec{border-color:rgba(22,163,74,.3)}
+.tslot.rec::before{background:var(--green-l)}
+.tslot:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tslot.on{border-color:var(--green);background:var(--green-bg);
+  box-shadow:0 0 0 3px rgba(22,163,74,.1)}
+.tslot.on::before{background:var(--green)}
+.tslot-time{font-family:'DM Mono',monospace;font-size:.88rem;font-weight:500;
+  color:var(--ink);margin-bottom:3px}
+.tslot-drive{font-size:.72rem;font-weight:600;color:var(--green);margin-bottom:1px}
+.tslot-drive.amber{color:var(--amber)}
+.tslot-area{font-size:.68rem;color:var(--ink3)}
+.tslot-tag{position:absolute;top:8px;right:8px;font-size:.58rem;font-weight:700;
+  padding:2px 6px;border-radius:4px;letter-spacing:.04em}
+.tslot-tag.best{background:var(--green);color:#fff}
+.tslot-tag.ok{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(217,119,6,.2)}
+
+/* ── PET INFO PANEL ── */
+.pet-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{display:flex;flex-direction:column;gap:4px}
+.ff.full{grid-column:1/-1}
+.ff label{font-size:.72rem;font-weight:600;color:var(--ink2)}
+.ff input,.ff select,.ff textarea{
+  padding:9px 12px;border:1.5px solid var(--border2);border-radius:8px;
+  font-family:'Inter',sans-serif;font-size:.88rem;color:var(--ink);
+  background:var(--white);outline:none;transition:.15s;
+}
+.ff input:focus,.ff select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.08)}
+.ff textarea{resize:none;height:70px;grid-column:1/-1}
+.pet-card-preview{
+  background:var(--white);border:1px solid var(--border);border-radius:12px;
+  padding:18px;
+}
+.pcp-title{font-size:.78rem;font-weight:700;color:var(--ink3);margin-bottom:12px;
+  text-transform:uppercase;letter-spacing:.06em}
+.pcp-name{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+.pcp-breed{font-size:.8rem;color:var(--ink3);margin-bottom:12px}
+.pcp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pcp-tag{font-size:.7rem;padding:3px 9px;border-radius:5px;font-weight:500}
+.pcp-tag.green{background:var(--green-bg);color:var(--green-d)}
+.pcp-tag.amber{background:var(--amber-bg);color:var(--amber)}
+.pcp-note{font-size:.78rem;color:var(--ink2);line-height:1.6;padding:10px 12px;
+  background:var(--bg);border-radius:8px;font-style:italic}
+
+/* ── CONFIRM PANEL ── */
+.confirm-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px}
+.confirm-left{}
+.confirm-ring{
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(135deg,var(--green-d),var(--green));
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  margin-bottom:18px;
+  box-shadow:0 4px 20px rgba(22,163,74,.3);
+  animation:popIn .45s cubic-bezier(.17,.89,.32,1.28) both;
+}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.confirm-title{font-size:1.6rem;font-weight:800;color:var(--ink);
+  letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.confirm-sub{font-size:.88rem;color:var(--ink3);line-height:1.65;margin-bottom:24px}
+.confirm-detail{background:var(--white);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden}
+.cd-row{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;border-bottom:1px solid var(--border);font-size:.82rem}
+.cd-row:last-child{border-bottom:none}
+.cd-l{color:var(--ink3)}
+.cd-v{font-weight:600;color:var(--ink);font-family:'DM Mono',monospace;font-size:.8rem}
+.cd-v.green{color:var(--green)}
+.confirm-right{}
+.what-you-get{background:var(--green-bg);border:1px solid var(--green-border);
+  border-radius:12px;padding:20px;margin-bottom:16px}
+.wyg-title{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--green-d);margin-bottom:12px}
+.wyg-item{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;font-size:.83rem}
+.wyg-item:last-child{margin-bottom:0}
+.wyg-check{width:18px;height:18px;border-radius:5px;background:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:.6rem;
+  color:#fff;flex-shrink:0;margin-top:1px}
+.wyg-text{color:var(--ink2);line-height:1.4}
+.wyg-text strong{color:var(--ink);display:block;font-size:.83rem}
+.wyg-text span{font-size:.75rem;color:var(--ink3)}
+.stripe-trust{display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  font-size:.76rem;color:var(--ink3)}
+
+/* APP FOOTER BAR */
+.app-footer{
+  background:var(--white);border-top:1px solid var(--border);
+  padding:12px 24px;display:flex;align-items:center;justify-content:space-between;
+}
+.app-btn{
+  padding:10px 24px;border-radius:8px;border:none;
+  font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:.15s;letter-spacing:-.01em;
+}
+.app-btn.primary{background:var(--ink);color:#fff}
+.app-btn.primary:hover{background:#2a2a2a}
+.app-btn.secondary{background:transparent;color:var(--ink3);border:1px solid var(--border2)}
+.app-btn.secondary:hover{color:var(--ink);border-color:var(--border2)}
+.app-btn.green{background:var(--green);color:#fff;
+  box-shadow:0 2px 8px rgba(22,163,74,.3)}
+.app-btn.green:hover{background:var(--green-d)}
+.app-btn:disabled{opacity:.5;cursor:not-allowed}
+.app-btn-group{display:flex;gap:8px;align-items:center}
+.footer-info{font-size:.78rem;color:var(--ink3)}
+.footer-info strong{color:var(--ink)}
+
+/* ══ OFFER ══ */
+.offer{padding:90px 40px;max-width:680px;margin:0 auto;text-align:center}
+.offer-tag{display:inline-block;background:var(--tag-bg);border:1px solid var(--border);
+  border-radius:6px;padding:4px 12px;font-size:.7rem;font-weight:600;
+  letter-spacing:.04em;color:var(--ink2);margin-bottom:16px}
+.offer h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--ink);
+  letter-spacing:-.03em;line-height:1.08;margin-bottom:12px}
+.offer h2 span{color:var(--green)}
+.offer-sub{font-size:.92rem;color:var(--ink3);line-height:1.72;
+  max-width:480px;margin:0 auto 40px}
+.price-block{margin-bottom:8px;display:flex;align-items:baseline;
+  justify-content:center;gap:10px}
+.price-was{font-family:'DM Mono',monospace;font-size:1rem;
+  color:var(--ink3);text-decoration:line-through}
+.price-now{font-size:3.2rem;font-weight:800;color:var(--ink);
+  letter-spacing:-.04em;line-height:1}
+.price-now sub{font-size:1rem;font-weight:400;color:var(--ink3);
+  font-family:'Inter',sans-serif;vertical-align:baseline}
+.price-badge{background:var(--green-bg);border:1px solid var(--green-border);
+  border-radius:6px;padding:4px 10px;font-size:.7rem;font-weight:700;
+  color:var(--green-d);letter-spacing:.04em}
+.price-note{font-size:.78rem;color:var(--ink3);margin-bottom:36px;line-height:1.6}
+.price-note strong{color:var(--ink2)}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:36px}
+.perk{font-size:.8rem;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.perk::before{content:'✓';color:var(--green);font-weight:700}
+.offer-form{max-width:400px;margin:0 auto}
+.orow{display:flex;gap:8px}
+.orow input{flex:1;padding:12px 14px;border:1.5px solid var(--border2);border-radius:9px;
+  font-family:'Inter',sans-serif;font-size:.9rem;color:var(--ink);
+  background:var(--white);outline:none;transition:.15s}
+.orow input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.1)}
+.orow input::placeholder{color:var(--ink3)}
+.orow button{padding:12px 20px;background:var(--ink);color:#fff;border:none;
+  border-radius:9px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:.15s;white-space:nowrap}
+.orow button:hover{background:#2a2a2a}
+.offer-fine{margin-top:9px;font-size:.72rem;color:var(--ink3)}
+.offer-ok{display:none;margin-top:14px;background:var(--green-bg);
+  border:1px solid var(--green-border);border-radius:9px;padding:14px;
+  font-size:.84rem;color:var(--green-d);font-weight:500}
+.offer-ok.show{display:block}
+
+/* ══ FOOTER ══ */
+footer{border-top:1px solid var(--border);padding:24px 40px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.flogo{font-size:.9rem;font-weight:700;color:var(--ink2)}
+.ffine{font-size:.72rem;color:var(--ink3)}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;z-index:999;
+  background:var(--ink);color:#fff;border-radius:10px;padding:12px 15px;
+  display:flex;align-items:center;gap:9px;
+  box-shadow:0 8px 32px rgba(0,0,0,.2);
+  transform:translateY(80px);opacity:0;
+  transition:.4s cubic-bezier(.17,.89,.32,1.1);max-width:280px;font-size:.79rem}
+.toast.show{transform:none;opacity:1}
+.toast-i{font-size:1.1rem;flex-shrink:0}
+.toast strong{display:block;font-size:.8rem;margin-bottom:1px}
+.toast span{color:rgba(255,255,255,.45);font-size:.7rem}
+
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.25s}
+
+/* divider */
+.hr{height:1px;background:var(--border)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:90px 20px 40px;gap:32px}
+  .hero-right{display:none}
+  .app-window{border-radius:12px 12px 0 0;margin:0 16px}
+  .p-two,.p-three,.confirm-layout{grid-template-columns:1fr}
+  .p-sidebar{border-right:none;border-bottom:1px solid var(--border)}
+  .p-third{border-right:none;border-bottom:1px solid var(--border)}
+  .slot-grid{grid-template-columns:1fr}
+  .orow,.input-row{flex-direction:column}
+  nav{padding:0 20px}
+  footer{padding:20px}
+  .offer{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🐾</div>
+    <span class="logo-name">GroomRoute</span>
+  </a>
+  <div class="nav-right">
+    <a href="#demo" class="nav-link">See Demo</a>
+    <a href="#offer" class="nav-btn">Get Early Access</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><div class="badge-dot"></div>Free Beta — Coming Soon</div>
+    <h1>Stop zigzagging.<br/><span>Drive straight.</span></h1>
+    <p class="hero-sub">Booking software built only for mobile groomers. Route-smart scheduling, automatic deposits, and pet profiles — so you drive less and earn more.</p>
+    <div class="honest-box">
+      <span>👋</span>
+      <span><strong>Honest heads-up:</strong> GroomRoute isn't built yet. What you see below is a working demo. If enough groomers want it, we build it — and you get in free.</span>
+    </div>
+    <div class="hero-form" id="heroWrap">
+      <form id="heroForm" action="https://YOUR-SUBDOMAIN.list-manage.com/subscribe/post?u=YOUR_U&amp;id=YOUR_ID" method="post" target="_blank" novalidate>
+        <div class="input-row">
+          <input type="email" name="EMAIL" id="heroEmail" placeholder="your@email.com" autocomplete="email" required/>
+          <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_YOUR_U_YOUR_ID" tabindex="-1" value=""/></div>
+          <button type="submit" name="subscribe">Get Early Access →</button>
+        </div>
+      </form>
+      <p class="form-fine">Free during beta · $19/mo founding rate after · No credit card · No spam</p>
+    </div>
+    <div class="form-ok" id="heroOk">🎉 You're in. We'll email you when beta opens — your $19/mo founding rate is locked.</div>
+  </div>
+  <div class="hero-right">
+    <div class="hstat rv">
+      <div class="hstat-icon red">💸</div>
+      <div>
+        <div class="hstat-n">$8,400</div>
+        <div class="hstat-l">lost per year to no-shows at 1.5/week</div>
+        <div class="hstat-q">"Drove 40 min. She didn't answer. Sat in her driveway for free."</div>
+      </div>
+    </div>
+    <div class="hstat rv d1">
+      <div class="hstat-icon amber">🚗</div>
+      <div>
+        <div class="hstat-n">3.2 hrs</div>
+        <div class="hstat-l">wasted driving per day with bad routes</div>
+        <div class="hstat-q">"North side at 9, south at 11, north again at 1. I'm burning $40 in gas."</div>
+      </div>
+    </div>
+    <div class="hstat rv d2">
+      <div class="hstat-icon green">📱</div>
+      <div>
+        <div class="hstat-n">6 hrs/wk</div>
+        <div class="hstat-l">on scheduling texts & rebooking manually</div>
+        <div class="hstat-q">"I spend Sunday nights texting clients instead of resting."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ══════════ DEMO ══════════ -->
+<section class="demo-section" id="demo">
+  <div class="demo-hd rv">
+    <div class="demo-tag">Interactive Demo</div>
+    <h2>This is what your clients see<br/>when they <span>book you</span></h2>
+    <p>Click through every step. This is the real product — see how it works before it exists.</p>
+  </div>
+
+  <div class="app-window">
+    <!-- Browser chrome -->
+    <div class="app-chrome">
+      <div class="chrome-dots">
+        <div class="chrome-dot" style="background:#ff5f57"></div>
+        <div class="chrome-dot" style="background:#febc2e"></div>
+        <div class="chrome-dot" style="background:#28c840"></div>
+      </div>
+      <div class="chrome-bar">groomroute.app/sarah — Book an appointment</div>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="app-steps">
+      <div class="astep on" id="as0" onclick="goP(0)">
+        <div class="astep-num" id="an0">1</div>Service
+      </div>
+      <div class="step-sep"></div>
+      <div class="astep" id="as1" onclick="goP(1)">
+        <div class="astep-num" id="an1">2</div>Time & Route
+      </div>
+      <div class="step-sep"></div>
+      <div class="astep" id="as2" onclick="goP(2)">
+        <div class="astep-num" id="an2">3</div>Pet Info
+      </div>
+      <div class="step-sep"></div>
+      <div class="astep" id="as3" onclick="goP(3)">
+        <div class="astep-num" id="an3">4</div>Deposit
+      </div>
+      <div class="step-sep"></div>
+      <div class="astep" id="as4" onclick="goP(4)">
+        <div class="astep-num" id="an4">5</div>Confirmed
+      </div>
+    </div>
+
+    <!-- Panels -->
+    <div class="app-body">
+
+      <!-- P0: Service -->
+      <div class="panel active p-two" id="p0">
+        <div class="p-sidebar">
+          <div class="p-label">About Sarah</div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:2px">Sarah's Mobile Grooming</div>
+          <div style="font-size:.77rem;color:var(--ink3);margin-bottom:14px">Hoboken · Jersey City · Weehawken · ⭐ 4.9 (127 reviews)</div>
+          <div style="background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:10px 12px;font-size:.77rem;color:var(--green-d);line-height:1.6;margin-bottom:14px">
+            🗺️ <strong>Route-smart booking.</strong> You'll see time slots that cluster near Sarah's other jobs — so she drives less and arrives on time.
+          </div>
+          <div class="p-label">Pet size</div>
+          <div class="size-pills">
+            <button class="spill" onclick="selSize(this)">Small</button>
+            <button class="spill on" onclick="selSize(this)">Medium</button>
+            <button class="spill" onclick="selSize(this)">Large</button>
+          </div>
+          <div class="p-label">Price range</div>
+          <div style="font-size:.8rem;color:var(--ink3);line-height:1.6">Services from <strong style="color:var(--ink)">$25</strong> to <strong style="color:var(--ink)">$85</strong> for medium pets. Exact pricing shown per service.</div>
+        </div>
+        <div class="p-main">
+          <div class="p-label">Select a service</div>
+          <div class="svc-card on" onclick="selSvc(this,'Full Groom',85)">
+            <div class="svc-ico">✂️</div>
+            <div><div class="svc-name">Full Groom</div><div class="svc-desc">Bath, blow-dry, cut & style, nail trim — the works</div></div>
+            <div class="svc-price">$85</div>
+          </div>
+          <div class="svc-card" onclick="selSvc(this,'Bath & Brush',55)">
+            <div class="svc-ico">🛁</div>
+            <div><div class="svc-name">Bath & Brush</div><div class="svc-desc">Shampoo, blow-dry, thorough brush out</div></div>
+            <div class="svc-price">$55</div>
+          </div>
+          <div class="svc-card" onclick="selSvc(this,'Nail Trim',25)">
+            <div class="svc-ico">🐾</div>
+            <div><div class="svc-name">Nail Trim</div><div class="svc-desc">Quick clip and file, in and out</div></div>
+            <div class="svc-price">$25</div>
+          </div>
+          <div class="svc-card" onclick="selSvc(this,'Teeth Brushing',20)">
+            <div class="svc-ico">🦷</div>
+            <div><div class="svc-name">Teeth Brushing</div><div class="svc-desc">Pet-safe toothpaste, fresh breath</div></div>
+            <div class="svc-price">$20</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P1: Time & Route -->
+      <div class="panel" id="p1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px">
+          <div style="padding:20px;border-right:1px solid var(--border)">
+            <div class="p-label" style="margin-bottom:14px">Tuesday, June 24 — Available times</div>
+            <div style="background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:10px 12px;font-size:.77rem;color:var(--green-d);margin-bottom:14px;line-height:1.6">
+              🟢 <strong>Green slots are route-smart</strong> — they cluster near Sarah's other jobs today. Pick one and watch the map update.
+            </div>
+            <div class="slot-grid" style="grid-template-columns:1fr">
+              <div class="tslot rec on" onclick="selSlot(this,'9:00 AM',820,168,'8 min',true)">
+                <div class="tslot-tag best">Best</div>
+                <div class="tslot-time">9:00 AM</div>
+                <div class="tslot-drive">🟢 8 min from previous job</div>
+                <div class="tslot-area">Near Hoboken waterfront</div>
+              </div>
+              <div class="tslot rec" onclick="selSlot(this,'10:30 AM',900,128,'11 min',true)">
+                <div class="tslot-tag best">Great</div>
+                <div class="tslot-time">10:30 AM</div>
+                <div class="tslot-drive">🟢 11 min from previous job</div>
+                <div class="tslot-area">Hoboken south end</div>
+              </div>
+              <div class="tslot" onclick="selSlot(this,'1:00 PM',980,210,'24 min',false)">
+                <div class="tslot-tag ok">Open</div>
+                <div class="tslot-time">1:00 PM</div>
+                <div class="tslot-drive amber">🟡 24 min from previous job</div>
+                <div class="tslot-area">Jersey City area</div>
+              </div>
+              <div class="tslot" onclick="selSlot(this,'3:30 PM',1020,240,'31 min',false)">
+                <div class="tslot-tag ok">Open</div>
+                <div class="tslot-time">3:30 PM</div>
+                <div class="tslot-drive amber">🟡 31 min from previous job</div>
+                <div class="tslot-area">Weehawken</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:20px">
+            <div class="p-label" style="margin-bottom:14px">Route preview — Tuesday</div>
+            <div class="map-container">
+              <div class="map-toolbar">
+                <div class="map-toolbar-title">📍 Sarah's route today</div>
+                <div class="map-toolbar-badge good" id="mapBadge">Route-smart ✓</div>
+              </div>
+              <div class="map-area">
+                <div class="mg"></div>
+                <div class="mr mr-h" style="top:26%"></div>
+                <div class="mr mr-h" style="top:52%"></div>
+                <div class="mr mr-h" style="top:76%"></div>
+                <div class="mr mr-v" style="left:20%"></div>
+                <div class="mr mr-v" style="left:44%"></div>
+                <div class="mr mr-v" style="left:70%"></div>
+                <svg class="map-main-svg" id="mapSvg" viewBox="0 0 600 240" preserveAspectRatio="none">
+                  <defs>
+                    <marker id="arr" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+                      <path d="M0,0 L5,2.5 L0,5 Z" fill="#22c55e" opacity=".9"/>
+                    </marker>
+                    <marker id="arr2" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+                      <path d="M0,0 L5,2.5 L0,5 Z" fill="#fbbf24" opacity=".8"/>
+                    </marker>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="3" result="b"/>
+                      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <!-- home -->
+                  <circle cx="60" cy="190" r="10" fill="#1a2e20" stroke="rgba(34,197,94,.4)" stroke-width="1.5"/>
+                  <text x="60" y="194" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="10" font-family="Inter">⌂</text>
+                  <!-- existing job A -->
+                  <circle cx="200" cy="148" r="9" fill="#16a34a"/>
+                  <text x="200" y="152" text-anchor="middle" fill="#fff" font-size="9" font-family="DM Mono" font-weight="500">A</text>
+                  <text x="200" y="136" text-anchor="middle" fill="rgba(34,197,94,.6)" font-size="8" font-family="Inter">8:00 AM</text>
+                  <!-- existing job B -->
+                  <circle cx="360" cy="110" r="9" fill="#16a34a"/>
+                  <text x="360" y="114" text-anchor="middle" fill="#fff" font-size="9" font-family="DM Mono" font-weight="500">B</text>
+                  <text x="360" y="98" text-anchor="middle" fill="rgba(34,197,94,.6)" font-size="8" font-family="Inter">10:00 AM</text>
+                  <!-- A→B path -->
+                  <path d="M 60,190 Q 130,168 200,148 Q 280,128 360,110" stroke="#22c55e" stroke-width="2" fill="none" stroke-dasharray="6,3" opacity=".6" marker-end="url(#arr)"/>
+                  <!-- selected slot dot -->
+                  <circle id="sDot" cx="490" cy="80" r="10" fill="#22c55e" filter="url(#glow)" style="transition:cx .5s cubic-bezier(.22,1,.36,1),cy .5s cubic-bezier(.22,1,.36,1)"/>
+                  <text id="sDotLabel" x="490" y="84" text-anchor="middle" fill="#fff" font-size="9" font-family="DM Mono" font-weight="500" style="transition:x .5s cubic-bezier(.22,1,.36,1),y .5s cubic-bezier(.22,1,.36,1)">C</text>
+                  <!-- B→C path -->
+                  <path id="routePath" d="M 360,110 Q 425,95 490,80" stroke="#22c55e" stroke-width="2" fill="none" stroke-dasharray="6,3" opacity=".8" marker-end="url(#arr)" style="transition:d .5s cubic-bezier(.22,1,.36,1)"/>
+                  <!-- drive badge -->
+                  <rect id="dBadge" x="396" y="72" width="72" height="20" rx="10" fill="rgba(34,197,94,.18)" style="transition:all .45s ease"/>
+                  <text id="dBadgeText" x="432" y="85" text-anchor="middle" fill="#22c55e" font-size="9" font-family="DM Mono" font-weight="500" style="transition:all .45s ease">🚗 8 min</text>
+                  <!-- time label for C -->
+                  <text id="sDotTime" x="490" y="68" text-anchor="middle" fill="rgba(34,197,94,.7)" font-size="8" font-family="Inter" style="transition:all .5s ease">9:00 AM</text>
+                </svg>
+              </div>
+            </div>
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.8rem;color:var(--ink3);line-height:1.6" id="routeSummary">
+              <strong style="color:var(--ink)">9:00 AM selected</strong> — 8 min drive from B. Route stays tight. Sarah gets home earlier.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P2: Pet info -->
+      <div class="panel" id="p2">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px">
+          <div style="padding:22px;border-right:1px solid var(--border)">
+            <div class="p-label">Your pet's details</div>
+            <div style="font-size:.8rem;color:var(--ink3);margin-bottom:18px;line-height:1.6">This card is saved to Sarah's system. She'll review it before she arrives so there are no surprises at the door.</div>
+            <div class="pet-form">
+              <div class="ff"><label>Pet's name</label><input value="Bella" type="text"/></div>
+              <div class="ff"><label>Breed</label><input value="Goldendoodle" type="text"/></div>
+              <div class="ff"><label>Age</label><input value="3 years" type="text"/></div>
+              <div class="ff"><label>Weight</label><input value="45 lbs" type="text"/></div>
+              <div class="ff full"><label>Temperament</label>
+                <select><option>😊 Friendly & easy-going</option><option>😐 A little nervous</option><option>⚠️ Needs patience</option></select>
+              </div>
+              <div class="ff full"><label>Notes for Sarah</label>
+                <textarea>Loves treats! Gets anxious with the blow dryer — low heat please. Very food motivated.</textarea>
+              </div>
+            </div>
+          </div>
+          <div style="padding:22px">
+            <div class="p-label">Pet card preview</div>
+            <div style="font-size:.8rem;color:var(--ink3);margin-bottom:14px;line-height:1.6">This is exactly what Sarah sees before your appointment.</div>
+            <div class="pet-card-preview">
+              <div class="pcp-title">Pet Profile</div>
+              <div style="font-size:1.8rem;margin-bottom:8px">🐩</div>
+              <div class="pcp-name">Bella</div>
+              <div class="pcp-breed">Goldendoodle · 3 years · 45 lbs</div>
+              <div class="pcp-tags">
+                <span class="pcp-tag green">😊 Friendly</span>
+                <span class="pcp-tag amber">⚠️ Dryer anxiety</span>
+                <span class="pcp-tag green">🍖 Treat motivated</span>
+              </div>
+              <div class="pcp-note">"Loves treats! Gets anxious with the blow dryer — low heat please. Very food motivated."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P3: Deposit -->
+      <div class="panel" id="p3">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px">
+          <div style="padding:22px;border-right:1px solid var(--border)">
+            <div class="p-label">Order summary</div>
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px">
+              <div class="cd-row"><span class="cd-l">Service</span><span class="cd-v" id="sSvc">Full Groom</span></div>
+              <div class="cd-row"><span class="cd-l">Pet</span><span class="cd-v">Bella · Goldendoodle</span></div>
+              <div class="cd-row"><span class="cd-l">Date & time</span><span class="cd-v" id="sTime">9:00 AM · Jun 24</span></div>
+              <div class="cd-row"><span class="cd-l">Address</span><span class="cd-v">123 Garden St, Hoboken</span></div>
+              <div class="cd-row" style="background:var(--bg)"><span class="cd-l">Total</span><span class="cd-v" id="sTotal">$85.00</span></div>
+              <div class="cd-row" style="background:var(--green-bg)"><span class="cd-l" style="font-weight:600;color:var(--green-d)">Due now (30% deposit)</span><span class="cd-v green" style="font-size:.9rem" id="sDep">$25.50</span></div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.77rem;color:var(--ink3);line-height:1.65;margin-bottom:16px">
+              💡 The deposit secures your spot. The remaining balance is paid directly to Sarah at your appointment. <strong style="color:var(--ink2)">Deposit is kept if you cancel within 24 hours.</strong>
+            </div>
+            <div class="p-label">Payment</div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div class="ff"><label>Card number</label><input value="4242 4242 4242 4242" type="text"/></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+                <div class="ff"><label>Expiry</label><input value="12 / 27" type="text"/></div>
+                <div class="ff"><label>CVC</label><input value="123" type="text"/></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:22px">
+            <div class="p-label">Why deposits?</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+              <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.81rem;color:var(--ink2);line-height:1.55">
+                <div style="font-weight:700;color:var(--ink);margin-bottom:4px">🚫 Before deposits</div>
+                Groomer drives 40 minutes. Nobody answers. Loses $85 + gas + 2 hours of her day.
+              </div>
+              <div style="background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;padding:14px;font-size:.81rem;color:var(--green-d);line-height:1.55">
+                <div style="font-weight:700;margin-bottom:4px">✓ With deposits</div>
+                You paid. You show up. If you cancel last minute, Sarah keeps the deposit — fair for everyone.
+              </div>
+            </div>
+            <div class="stripe-trust">
+              🔒 <span>Payments secured by <strong style="color:var(--ink)">Stripe</strong> — the same system used by Amazon and Shopify</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P4: Confirmed -->
+      <div class="panel confirm-layout" id="p4">
+        <div class="confirm-left">
+          <div class="confirm-ring">🐾</div>
+          <div class="confirm-title">Bella's booked!</div>
+          <div class="confirm-sub">Sarah will be at your door at <strong id="cfT">9:00 AM</strong> on Tuesday, June 24. You'll get a text reminder the night before.</div>
+          <div class="confirm-detail">
+            <div class="cd-row"><span class="cd-l">Service</span><span class="cd-v" id="cfS">Full Groom</span></div>
+            <div class="cd-row"><span class="cd-l">Time</span><span class="cd-v">Tue Jun 24 · <span id="cfT2">9:00 AM</span></span></div>
+            <div class="cd-row"><span class="cd-l">Deposit paid</span><span class="cd-v green" id="cfD">$25.50 ✓</span></div>
+            <div class="cd-row"><span class="cd-l">Balance at door</span><span class="cd-v" id="cfB">$59.50</span></div>
+          </div>
+        </div>
+        <div class="confirm-right">
+          <div class="what-you-get">
+            <div class="wyg-title">What Sarah gets from this booking</div>
+            <div class="wyg-item">
+              <div class="wyg-check">✓</div>
+              <div class="wyg-text"><strong>Deposit collected automatically</strong><span>No chasing payments, no awkward conversations</span></div>
+            </div>
+            <div class="wyg-item">
+              <div class="wyg-check">✓</div>
+              <div class="wyg-text"><strong>Bella's pet card ready</strong><span>Breed, weight, dryer anxiety — she knows before she knocks</span></div>
+            </div>
+            <div class="wyg-item">
+              <div class="wyg-check">✓</div>
+              <div class="wyg-text"><strong>Route stays clustered</strong><span>This slot keeps her in Hoboken all morning. 8 min drive.</span></div>
+            </div>
+            <div class="wyg-item">
+              <div class="wyg-check">✓</div>
+              <div class="wyg-text"><strong>Zero scheduling texts</strong><span>Client booked, paid, and confirmed — without one text from Sarah</span></div>
+            </div>
+          </div>
+          <div class="stripe-trust">
+            📧 Receipt sent to client's email automatically.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /app-body -->
+
+    <!-- App footer with nav buttons -->
+    <div class="app-footer">
+      <div class="app-btn-group">
+        <button class="app-btn secondary" id="backBtn" onclick="goP(cur-1)" style="display:none">← Back</button>
+      </div>
+      <div class="footer-info" id="footerInfo">Select a service to continue</div>
+      <div class="app-btn-group">
+        <button class="app-btn primary" id="nextBtn" onclick="handleNext()">Pick a Time →</button>
+      </div>
+    </div>
+  </div><!-- /app-window -->
+</section>
+
+<div class="hr" style="background:var(--border);margin-top:0"></div>
+
+<!-- ══════════ OFFER ══════════ -->
+<section class="offer" id="offer">
+  <div class="offer-tag">Founding Member Pricing</div>
+  <h2 class="rv">Believe early.<br/><span>Pay less. Forever.</span></h2>
+  <p class="offer-sub rv d1">Tools like DaySmart charge $49/mo and don't know what city your next client is in. You get GroomRoute — route-smart, deposit-first booking — at $19/mo locked for life.</p>
+  <div class="rv d1">
+    <div class="price-block">
+      <span class="price-was">$49/mo</span>
+      <span class="price-now">$19<sub>/mo</sub></span>
+      <span class="price-badge">First 200 only</span>
+    </div>
+    <div class="price-note">Free during beta · then <strong>$19/mo locked forever</strong> · regular price $49/mo after launch</div>
+  </div>
+  <div class="perks rv d2">
+    <div class="perk">Route-smart booking page</div>
+    <div class="perk">Stripe deposit collection</div>
+    <div class="perk">Pet profiles</div>
+    <div class="perk">Auto reminders</div>
+    <div class="perk">Free during beta</div>
+    <div class="perk">$19/mo locked forever</div>
+  </div>
+  <div class="offer-form rv d2" id="offerWrap">
+    <form id="offerForm" action="https://YOUR-SUBDOMAIN.list-manage.com/subscribe/post?u=YOUR_U&amp;id=YOUR_ID" method="post" target="_blank" novalidate>
+      <div class="orow">
+        <input type="email" name="EMAIL" id="offerEmail" placeholder="your@email.com" required/>
+        <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_YOUR_U_YOUR_ID" tabindex="-1" value=""/></div>
+        <button type="submit" name="subscribe">Lock My $19/mo →</button>
+      </div>
+    </form>
+    <p class="offer-fine">No credit card · No spam · We only build this if 200 groomers say yes · No fake counters — starting from zero</p>
+  </div>
+  <div class="offer-ok" id="offerOk">🎉 You're a founding member. $19/mo locked forever. We'll email you when beta opens.</div>
+</section>
+
+<footer>
+  <div class="flogo">GroomRoute</div>
+  <div class="ffine">Built for mobile groomers · Free beta if 200 groomers say yes</div>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-i">🎉</div>
+  <div><strong id="tTi">You're on the list!</strong><span id="tSu">$19/mo locked forever.</span></div>
+</div>
+
+<script>
+/* ── REVEAL ── */
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08,rootMargin:'-10px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ── STATE ── */
+let cur=0,svcName='Full Groom',price=85,time='9:00 AM',booked=false;
+const nextLabels=['Pick a Time →','Pet Info →','Review & Pay →','Pay $25.50 & Confirm →','Try Again ↺'];
+const footerLabels=['Select a service to continue','Pick a time slot','Fill in your pet\'s details','Review your order and pay deposit','Booking confirmed!'];
+
+const slotData={
+  '9:00 AM': {cx:490,cy:80,drive:'8 min',green:true,summary:'9:00 AM selected — 8 min drive from B. Route stays tight. Sarah gets home earlier.'},
+  '10:30 AM':{cx:540,cy:58,drive:'11 min',green:true,summary:'10:30 AM selected — 11 min drive. Still a great cluster with the morning jobs.'},
+  '1:00 PM': {cx:490,cy:175,drive:'24 min',green:false,summary:'1:00 PM selected — 24 min drive. Route stretches into Jersey City. Still available.'},
+  '3:30 PM': {cx:520,cy:205,drive:'31 min',green:false,summary:'3:30 PM selected — 31 min drive to Weehawken. Longer route, but open if needed.'},
+};
+
+function updateMap(t){
+  const d=slotData[t];if(!d)return;
+  const col=d.green?'#22c55e':'#fbbf24';
+  const markerRef=d.green?'url(#arr)':'url(#arr2)';
+  document.getElementById('sDot').setAttribute('cx',d.cx);
+  document.getElementById('sDot').setAttribute('cy',d.cy);
+  document.getElementById('sDot').setAttribute('fill',col);
+  document.getElementById('sDotLabel').setAttribute('x',d.cx);
+  document.getElementById('sDotLabel').setAttribute('y',d.cy+3.5);
+  document.getElementById('sDotTime').setAttribute('x',d.cx);
+  document.getElementById('sDotTime').setAttribute('y',d.cy-14);
+  document.getElementById('sDotTime').textContent=t;
+  document.getElementById('sDotTime').setAttribute('fill',d.green?'rgba(34,197,94,.7)':'rgba(251,191,36,.7)');
+  const mx=(360+d.cx)/2,my=Math.min(110,d.cy)-28;
+  document.getElementById('routePath').setAttribute('d',`M 360,110 Q ${mx},${my} ${d.cx},${d.cy}`);
+  document.getElementById('routePath').setAttribute('stroke',col);
+  document.getElementById('routePath').setAttribute('marker-end',markerRef);
+  const bx=Math.max(d.cx-36,60),by=d.cy-26;
+  document.getElementById('dBadge').setAttribute('x',bx);
+  document.getElementById('dBadge').setAttribute('y',by);
+  document.getElementById('dBadge').setAttribute('fill',d.green?'rgba(34,197,94,.18)':'rgba(251,191,36,.18)');
+  document.getElementById('dBadgeText').setAttribute('x',bx+36);
+  document.getElementById('dBadgeText').setAttribute('y',by+13);
+  document.getElementById('dBadgeText').setAttribute('fill',col);
+  document.getElementById('dBadgeText').textContent='🚗 '+d.drive;
+  document.getElementById('mapBadge').textContent=d.green?'Route-smart ✓':'Longer route';
+  document.getElementById('mapBadge').className='map-toolbar-badge '+(d.green?'good':'ok');
+  document.getElementById('routeSummary').innerHTML=`<strong style="color:var(--ink)">${t} selected</strong> — ${d.summary.split('—')[1]}`;
+}
+
+function goP(n){
+  if(n<0||n>4)return;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active','exit'));
+  document.querySelectorAll('.astep').forEach((s,i)=>{
+    s.className='astep'+(i===n?' on':i<n?' done':'');
+    const num=document.getElementById('an'+i);
+    if(num)num.textContent=i<n?'✓':i+1;
+  });
+  const prev=document.getElementById('p'+cur);
+  if(prev){prev.classList.add('exit');setTimeout(()=>prev.classList.remove('exit'),300);}
+  cur=n;
+  document.getElementById('p'+n).classList.add('active');
+  document.getElementById('backBtn').style.display=n>0&&n<4?'':'none';
+  document.getElementById('nextBtn').textContent=nextLabels[n]||'Continue →';
+  document.getElementById('footerInfo').textContent=footerLabels[n]||'';
+  if(n===1)setTimeout(()=>updateMap(time),150);
+  if(n===4){
+    document.getElementById('nextBtn').onclick=resetDemo;
+    document.getElementById('backBtn').style.display='none';
+  } else {
+    document.getElementById('nextBtn').onclick=handleNext;
+  }
+}
+
+function handleNext(){
+  if(cur===3){pay();return;}
+  if(cur===4){resetDemo();return;}
+  goP(cur+1);
+}
+
+function selSvc(el,name,p){
+  document.querySelectorAll('.svc-card').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');svcName=name;price=p;
+  updatePayBtn();
+}
+function selSize(el){
+  document.querySelectorAll('.spill').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+function selSlot(el,t){
+  document.querySelectorAll('.tslot').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');time=t;updateMap(t);
+  updatePayBtn();
+}
+function updatePayBtn(){
+  const dep=(price*.3).toFixed(2);
+  if(cur===3)document.getElementById('nextBtn').textContent='Pay $'+dep+' & Confirm →';
+}
+
+function pay(){
+  if(booked)return;
+  const dep=(price*.3).toFixed(2),bal=(price*.7).toFixed(2);
+  document.getElementById('sSvc').textContent=svcName;
+  document.getElementById('sTime').textContent=time+' · Jun 24';
+  document.getElementById('sTotal').textContent='$'+price+'.00';
+  document.getElementById('sDep').textContent='$'+dep;
+  const btn=document.getElementById('nextBtn');
+  btn.textContent='Processing…';btn.disabled=true;btn.style.opacity='.6';
+  setTimeout(()=>{
+    document.getElementById('cfS').textContent=svcName;
+    document.getElementById('cfT').textContent=time;
+    document.getElementById('cfT2').textContent=time;
+    document.getElementById('cfD').textContent='$'+dep+' ✓';
+    document.getElementById('cfB').textContent='$'+bal;
+    booked=true;
+    btn.disabled=false;btn.style.opacity='';
+    goP(4);
+    showToast('💰 Deposit secured!','Bella · '+svcName+' · '+time);
+  },1400);
+}
+
+function resetDemo(){
+  booked=false;cur=0;svcName='Full Groom';price=85;time='9:00 AM';
+  document.querySelectorAll('.svc-card').forEach(c=>c.classList.remove('on'));
+  document.querySelector('.svc-card').classList.add('on');
+  document.querySelectorAll('.tslot').forEach(s=>s.classList.remove('on'));
+  document.querySelector('.tslot.rec').classList.add('on');
+  document.querySelectorAll('.spill').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.spill')[1].classList.add('on');
+  document.getElementById('nextBtn').textContent=nextLabels[0];
+  document.getElementById('nextBtn').onclick=handleNext;
+  goP(0);
+}
+
+/* init map */
+setTimeout(()=>updateMap('9:00 AM'),300);
+
+/* ── TOAST ── */
+function showToast(t,s){
+  const el=document.getElementById('toast');
+  document.getElementById('tTi').textContent=t;
+  document.getElementById('tSu').textContent=s;
+  el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4200);
+}
+
+/* ── MAILCHIMP JSONP ── */
+function setupForm(fId,okId,wrapId){
+  const form=document.getElementById(fId);if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const email=form.querySelector('input[type=email]').value.trim();
+    if(!email||!email.includes('@')){
+      form.querySelector('input[type=email]').style.borderColor='#dc2626';return;
+    }
+    const action=form.action.replace('/post?','/post-json?')+'&c=?';
+    const cb='mc_'+fId+'_cb';
+    const params=new URLSearchParams({EMAIL:email,subscribe:'Subscribe'});
+    window[cb]=function(){
+      document.getElementById(wrapId).style.display='none';
+      document.getElementById(okId).classList.add('show');
+      showToast('🎉 You\'re on the list!','$19/mo founding rate locked.');
+      delete window[cb];if(sc&&sc.parentNode)sc.parentNode.removeChild(sc);
+    };
+    const sc=document.createElement('script');
+    sc.src=action+'&'+params+'&c='+cb;
+    document.body.appendChild(sc);
+  });
+}
+setupForm('heroForm','heroOk','heroWrap');
+setupForm('offerForm','offerOk','offerWrap');
+</script>
+</body>
+</html>
